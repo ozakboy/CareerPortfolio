@@ -140,7 +140,6 @@ export const projects: { intro: string; items: Project[] } = {
       name: 'TideTrade',
       subtitle: '台股當沖 AI 輔助桌面交易系統',
       kind: 'Windows 桌面應用',
-      image: 'tidetrade.webp',
       description:
         '接永豐金 Shioaji 與群益 SKCOM 行情，Tick、五檔、K 線全部落在本機 SQLite；用 Claude 討論策略、生成 C# 策略碼，Roslyn 即時編譯後本地回測，盤中以 shadow → advisory → auto 三段放權執行，每一筆都過風控閘門，帳務面板即時顯示扣完當沖稅費的淨損益（個人專案，真錢上線）。',
       stack: ['C# 14 / .NET 10', 'WPF + CommunityToolkit.Mvvm（三螢幕佈局、面板可拆出獨立視窗）', 'SQLite + EF Core（Tick 批次落地、本地優先回補）', 'Roslyn 動態編譯策略（隔離 AssemblyLoadContext + 參照白名單）', 'TradingView Lightweight Charts（WebView2 內嵌）', '安裝程式與 App 內自動更新'],
@@ -164,7 +163,6 @@ export const projects: { intro: string; items: Project[] } = {
       name: 'LocalNexus',
       subtitle: '本機服務與 AI 控制中心',
       kind: '本機服務',
-      image: 'localnexus.webp',
       description:
         '跑在開發機上的控制台：把本機的 Web 站台、API、資料庫、Ollama / ComfyUI、cloudflared 隧道放在同一張拓撲圖上，看得到即時狀態與 CPU / 記憶體 / VRAM 用量，可一鍵啟停、依相依連動、更新隧道；服務閒置自動停、有請求自動喚醒，開機後不用再開一堆命令列視窗。',
       stack: ['.NET 10 ASP.NET Core Minimal API + SignalR', 'EF Core SQLite（設定表與執行期表分離）', 'Vue 3 + Vite + TypeScript + Tailwind v4 + Pinia', '自寫 SVG 拓撲圖 / 軌道總覽 / 儀表元件（不裝圖表函式庫）', 'xUnit + Vitest', 'Windows 工作排程器常駐（最高權限、免 UAC、單一程序同時提供 API 與前端）'],
@@ -186,7 +184,6 @@ export const projects: { intro: string; items: Project[] } = {
       name: 'claude-harness',
       subtitle: '個人跨專案 AI 開發基礎設施',
       kind: '開發工具',
-      image: 'claude-harness.webp',
       description:
         '把 AI 輔助開發的規範、技能、角色與護欄集中成一個 repo，安裝後所有專案的 Claude Code 自動繼承，同一份來源連動到 OpenAI Codex；以「五車道」路由把工作依成本與風險分派到主模型、月額 headless、Codex、本地模型與媒體生成，判斷留在主迴圈、雜活往便宜的車道送。',
       stack: ['Claude Code Skills / Agents / Hooks / Plugin（mods）', 'PowerShell + Bash 雙平台安裝腳本（junction 連結，改了即生效）', 'Node.js 路由、狀態與帳本工具（dispatch / status / ledger）', 'Claude Agent SDK headless 派工', 'Ollama / Strata 本地模型車道'],
@@ -251,7 +248,6 @@ export const projects: { intro: string; items: Project[] } = {
       name: 'Cohort',
       subtitle: '客戶經營（CRM）平台（二代）',
       kind: '企業內部系統',
-      image: 'cohort.webp',
       description:
         '整合 Meta(Facebook) 廣告名單匯入、LINE / Messenger 訊息自動回覆與發送、業務輪詢分配與黑名單防護的一站式客戶經營平台。',
       stack: ['微服務架構（4 個 .NET 10 服務）', 'Vue 3 + Vite 7 + Naive UI 後台 SPA', 'Nuxt 3 公開站', 'PostgreSQL 16 + EF Core 10', 'Docker Compose'],

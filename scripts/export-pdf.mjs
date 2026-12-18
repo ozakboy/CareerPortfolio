@@ -13,9 +13,19 @@ try {
   await page.emulateMedia({ media: 'print' })
   await page.goto(server.resolvedUrls.local[0])
   await page.locator('#contact').waitFor()
-  await page.locator('#top .profile img').evaluate(img => img.decode())
+  await page.locator('main img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
   await page.evaluate(() => document.fonts.ready)
-  await page.pdf({ path: 'dist/resume.pdf', preferCSSPageSize: true, printBackground: true })
+  await page.pdf({
+    path: 'dist/resume.pdf',
+    preferCSSPageSize: true,
+    printBackground: true,
+    displayHeaderFooter: true,
+    headerTemplate: '<span></span>',
+    footerTemplate: `<div style="width:100%;margin:0 12mm;color:#2144dd;font:10px sans-serif;display:flex;justify-content:space-between">
+      <span>ozakboy / Career Portfolio</span>
+      <div><span class="pageNumber"></span> / <span class="totalPages"></span></div>
+    </div>`,
+  })
 } finally {
   await browser?.close()
   server.httpServer.close()
