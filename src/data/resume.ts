@@ -25,6 +25,7 @@ export interface OpenSourceItem {
 }
 
 export interface Project {
+  id?: string
   icon: string
   name: string
   subtitle: string
@@ -135,6 +136,7 @@ export const projects: { intro: string; items: Project[] } = {
   items: [
     {
       icon: '📈',
+      id: 'tidetrade',
       name: 'TideTrade',
       subtitle: '台股當沖 AI 輔助桌面交易系統',
       kind: 'Windows 桌面應用',
@@ -280,6 +282,7 @@ export const projects: { intro: string; items: Project[] } = {
     },
     {
       icon: '🍼',
+      id: 'feeding-memo',
       name: '小奶瓶日記 Feeding Memo',
       subtitle: '新生兒共同照護記錄 PWA',
       url: 'https://petitebottle.ozakboy.life/',
