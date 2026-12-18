@@ -203,7 +203,7 @@ h1 {
   line-height: 1.25;
   color: var(--accent);
 }
-@media (max-width: 980px) {
+@media screen and (max-width: 980px) {
   .showcase { grid-template-columns: 1fr; }
   .profile { border: none; min-height: 0; }
   .profile img { width: min(34%, 150px); }
@@ -218,10 +218,5 @@ h1 {
   .memo img { max-width: 160px; right: 4%; }
   .role { font-size: 1.35rem; }
   .tech { font-size: .9rem; }
-}
-@media print {
-  .featured { display: none; }
-  .hero { background: none; }
-  .intro { margin-top: 12px; padding-top: 12px; }
 }
 </style>
