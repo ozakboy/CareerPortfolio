@@ -5,7 +5,7 @@
  * 顏色只有一個主色（藍），其餘灰階；深淺色主題皆由 tokens 推導。
  */
 :root {
-  --bg: #f2f3f6;
+  --bg: #f6f7ff;
   --tile: #ffffff;
   --tile-alt: #f7f8fa;
   --tile-dark: #15171c;
@@ -16,7 +16,7 @@
   --text-faint: #8c94a1;
   --border: #e4e6eb;
   --border-strong: #cfd3da;
-  --accent: #1f5fbf;
+  --accent: #2144dd;
   --accent-strong: #174a99;
   --accent-soft: #e7eefb;
   --accent-text-on: #ffffff;
@@ -35,7 +35,7 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #0b0d12;
     --tile: #15181f;
@@ -57,24 +57,26 @@
   }
 }
 
-:root[data-theme='dark'] {
-  --bg: #0b0d12;
-  --tile: #15181f;
-  --tile-alt: #1b1f28;
-  --tile-dark: #e8eaef;
-  --tile-dark-text: #15171c;
-  --tile-dark-muted: #5c6370;
-  --text: #e8eaef;
-  --text-muted: #9aa1ac;
-  --text-faint: #6b7380;
-  --border: #262a33;
-  --border-strong: #363c48;
-  --accent: #6ea3f0;
-  --accent-strong: #9cc0f6;
-  --accent-soft: #182640;
-  --accent-text-on: #0b0d12;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -20px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
+@media screen {
+  :root[data-theme='dark'] {
+    --bg: #0b0d12;
+    --tile: #15181f;
+    --tile-alt: #1b1f28;
+    --tile-dark: #e8eaef;
+    --tile-dark-text: #15171c;
+    --tile-dark-muted: #5c6370;
+    --text: #e8eaef;
+    --text-muted: #9aa1ac;
+    --text-faint: #6b7380;
+    --border: #262a33;
+    --border-strong: #363c48;
+    --accent: #6ea3f0;
+    --accent-strong: #9cc0f6;
+    --accent-soft: #182640;
+    --accent-text-on: #0b0d12;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -20px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -178,6 +180,7 @@ button {
 }
 
 .section-title {
+  color: var(--accent);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -342,15 +345,68 @@ button {
   }
 }
 
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
 @media print {
   :root {
+    font-size: 13px;
     --bg: #fff;
-    --tile: #fff;
     --shadow: none;
+    --page-padding: 0px;
+    --gap: 10px;
   }
 
-  .section {
-    padding: 20px 0;
+  #app :is(.header, .back-to-top, .cta, .shot, summary, footer) {
+    display: none;
+  }
+
+  #app .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #app .section {
+    padding: 10px 0;
+  }
+
+  .section-head {
+    break-after: avoid;
+  }
+
+  #app .tile {
     break-inside: avoid;
+    print-color-adjust: exact;
+  }
+
+  #app .tile:not(.photo) {
+    padding: 12px;
+    gap: 6px;
+    line-height: 1.45;
+  }
+
+  #app :is(#values, #skills, #stack, #contact) .tile {
+    grid-column: span 4;
+  }
+
+  #app #opensource .tile {
+    grid-column: span 4;
+    overflow-wrap: anywhere;
+  }
+
+  #projects .project * {
+    line-height: 1.45;
+  }
+
+  #projects .bento {
+    display: block;
+  }
+
+  #projects .project {
+    margin-bottom: 10px;
+    padding: 14px;
   }
 }

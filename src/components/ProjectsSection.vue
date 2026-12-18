@@ -1,6 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { projects } from '../data/resume'
+
+const expandedForPrint = new Set<HTMLDetailsElement>()
+
+function expandProjects() {
+  document.querySelectorAll<HTMLDetailsElement>('#projects details:not([open])').forEach(details => {
+    expandedForPrint.add(details)
+    details.open = true
+  })
+}
+
+function restoreProjects() {
+  expandedForPrint.forEach(details => { details.open = false })
+  expandedForPrint.clear()
+}
+
+onMounted(() => {
+  window.addEventListener('beforeprint', expandProjects)
+  window.addEventListener('afterprint', restoreProjects)
+})
+onUnmounted(() => {
+  window.removeEventListener('beforeprint', expandProjects)
+  window.removeEventListener('afterprint', restoreProjects)
+})
 
 const base = import.meta.env.BASE_URL
 
@@ -30,6 +53,7 @@ function onImageError(name: string) {
         <article
           v-for="(project, index) in projects.items"
           :key="project.name"
+          :id="project.id"
           v-reveal
           class="tile project hoverable"
           :class="span(index)"

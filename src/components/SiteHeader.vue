@@ -6,6 +6,11 @@ import { useScrollSpy } from '../composables/useScrollSpy'
 
 const { theme, cycle } = useTheme()
 const { activeId } = useScrollSpy(navItems.map((item) => item.id))
+const pdfUrl = import.meta.env.PROD ? `${import.meta.env.BASE_URL}resume.pdf` : null
+function exportPdf() {
+  window.print()
+}
+
 const menuOpen = ref(false)
 const scrolled = ref(false)
 
@@ -30,8 +35,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   <header class="header" :class="{ scrolled }">
     <div class="wide header-inner">
       <a href="#top" class="brand" @click="menuOpen = false">
-        <span class="brand-name">{{ profile.fullName }}</span>
-        <span class="brand-alias">{{ profile.name }}</span>
+        <span class="brand-name">{{ profile.name }}</span>
       </a>
 
       <nav class="nav" :class="{ open: menuOpen }" aria-label="主要導覽">
@@ -49,6 +53,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       </nav>
 
       <div class="actions">
+        <a v-if="pdfUrl" :href="pdfUrl" :download="`${profile.fullName}-履歷.pdf`" class="pdf">匯出 PDF</a>
+        <button v-else type="button" class="pdf" title="請在列印視窗選擇「另存為 PDF」" @click="exportPdf">匯出 PDF</button>
         <button
           type="button"
           class="text-btn"
@@ -110,15 +116,28 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .brand-name {
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
 }
 
-.brand-alias {
-  font-size: 0.8rem;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
+.pdf {
+  color: var(--accent-text-on);
+  background: var(--accent);
+  border: 0;
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pdf:hover {
+  background: var(--accent-strong);
+  color: var(--accent-text-on);
+  text-decoration: none;
 }
 
 .nav {
@@ -179,7 +198,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .theme-text {
     display: none;
   }
